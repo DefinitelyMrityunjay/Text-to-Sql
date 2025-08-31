@@ -1,76 +1,52 @@
-# Text-to-SQL with LangChain and OpenAI
+Text-to-SQL with LangChain and Ollama
 
-This project provides a Gradio-based web application that allows users to interact with an SQLite database using natural language queries. It leverages the LangChain library and OpenAI's language model to convert plain English questions into SQL queries and execute them on the provided database.
+This project is a Gradio-based web application that allows users to interact with an SQLite database using natural language queries.
+It uses the LangChain library together with a locally running LLM via Ollama (for example, Mistral, LLaMA, or CodeLlama) to translate plain English questions into SQL queries and run them on the uploaded database.
 
-Try the app: https://sabagul-text-to-sql.hf.space/
+Features
 
-![Alt text](tts.png)
+Upload an SQLite database file (.sqlite or .db).
 
+Ask questions in natural language and automatically generate SQL.
 
-## Features
+Runs fully offline with Ollama, no OpenAI API required.
 
-- **Upload SQLite Database**: Upload an SQLite database file to the application.
-- **Natural Language Queries**: Enter plain English queries to retrieve data from the database.
-- **Real-time Results**: Get results from your database based on your queries.
+Clean and easy-to-use Gradio interface.
 
-## Installation
+Installation
 
-To set up and run this application locally, follow these steps:
+Clone the repository to your system.
 
-### 1. Clone the Repository
+Create a Python virtual environment and activate it.
 
-```bash
-git clone https://github.com/Saba-Gul/Text-to-SQL.git
-cd text-to-sql
-```
+Install the dependencies listed in requirements.txt.
 
-### 2. Create a Virtual Environment
+Install Ollama from the official website.
 
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows use `venv\Scripts\activate`
-```
+Pull a model with Ollama (for example, “mistral”).
 
-### 3. Install Dependencies
+Running the Application
 
-```bash
-pip install -r requirements.txt
-```
+Make sure Ollama is running in the background.
 
-### 4. Set Up Environment Variables
+Start the app with Python.
 
-Create a `.env` file in the root of the project and add your OpenAI API key:
+Open the Gradio link that appears in your terminal.
 
-```
-OPENAI_API_KEY=your-openai-api-key-here
-```
+Usage
 
-### 5. Run the Application
+Upload an SQLite database file.
 
-```bash
-python app.py
-```
+Type your query in plain English (for example: “Show me the top five products by revenue”).
 
-## Deployment
+The app will display both the generated SQL query and the results.
 
-This application can be deployed on Hugging Face Spaces or any other platform that supports Python and environment variables.
+Example Queries
 
-### Hugging Face Spaces Deployment
+How many customers are in the database?
 
-1. **Create a New Space**: Go to [Hugging Face Spaces](https://huggingface.co/spaces) and create a new space.
-2. **Add Secrets**: In your space settings, add a secret named `OPENAI_API_KEY` with your OpenAI API key as the value.
-3. **Upload Code**: Push your code to the repository connected to your Hugging Face Space.
+Which branch has the highest average ratings?
 
-## Usage
+What is the total revenue by month?
 
-1. **Open the Application**: Navigate to the URL provided by your Hugging Face Space or local server.
-2. **Upload Database**: Use the file upload component to upload an SQLite database file.
-3. **Query the Database**: Enter your SQL query in plain English and click "Run Query" to see the results.
-
-## Example Queries
-
-- "How many rows are there?"
-- "What is the total revenue by month?"
-- "Which product line had the largest revenue?"
-- "Which day of the week has the best average ratings for each branch?"
-
+Show the top three selling products.
